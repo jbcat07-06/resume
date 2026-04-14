@@ -1,0 +1,1284 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>赵捷 - 产品经理实习简历</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    :root {
+      --page-bg: #f3f4f6;
+      --panel-bg: #ffffff;
+      --paper: #ffffff;
+      --text: #171717;
+      --subtext: #404040;
+      --accent: #8d721f;
+      --line: #e5e7eb;
+      --line-strong: #d1d5db;
+      --divider-weight: 1.5px;
+      --section-pill-bg: #b2bcc9;
+      --section-pill-text: #ffffff;
+      --role-chip-bg: #e3e8ee;
+      --role-chip-text: #2f3742;
+      --button: #171717;
+      --button-hover: #0a0a0a;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--page-bg);
+      color: var(--text);
+      font-family: "Inter", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+      letter-spacing: 0.1px;
+      padding: 22px;
+    }
+
+    .toolbar {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 30;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: 170px;
+      background: var(--panel-bg);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px;
+    }
+
+    .toolbar button {
+      width: 100%;
+      border: 1px solid #c9d2de;
+      border-radius: 8px;
+      background: #fff;
+      color: #0f172a;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 8px 10px;
+      cursor: pointer;
+      transition: background-color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .toolbar button:hover {
+      border-color: #94a3b8;
+      background: #f8fafc;
+    }
+
+    .toolbar button:focus-visible {
+      outline: 2px solid #171717;
+      outline-offset: 2px;
+    }
+
+    .toolbar .primary {
+      background: var(--button);
+      border-color: var(--button);
+      color: #fff;
+    }
+
+    .toolbar .primary:hover {
+      background: var(--button-hover);
+      border-color: var(--button-hover);
+    }
+
+    .toolbar-note {
+      margin: 2px 0 0;
+      color: #475569;
+      font-size: 11px;
+      line-height: 1.45;
+    }
+
+    .status {
+      min-height: 14px;
+      color: #374151;
+      font-size: 11px;
+      line-height: 1.2;
+    }
+
+    .viewport {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: calc(100vh - 44px);
+    }
+
+    .sheet {
+      width: 210mm;
+      height: 297mm;
+      background: var(--paper);
+      border: 1px solid var(--line-strong);
+      box-shadow: none;
+      position: relative;
+    }
+
+    .sheet.editing {
+      outline: 2px dashed rgba(30, 64, 175, 0.35);
+      outline-offset: 6px;
+    }
+
+    .resume {
+      --fit-scale: 1;
+      --fit-gap-boost: 0px;
+      --fit-leading: 1.42;
+      padding: calc(16mm * var(--fit-scale)) 14mm calc(14mm * var(--fit-scale));
+      font-size: calc(10.5pt * var(--fit-scale));
+      line-height: var(--fit-leading);
+      height: 100%;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .resume-main {
+      flex: 0 0 auto;
+    }
+
+    .resume h1,
+    .resume h2,
+    .resume h3,
+    .resume p,
+    .resume ul,
+    .resume li {
+      margin: 0;
+    }
+
+    .resume a {
+      color: #374151;
+      text-decoration: none;
+      border-bottom: 1px solid #d1d5db;
+    }
+
+    .header {
+      border-bottom: var(--divider-weight) solid var(--line-strong);
+      padding-bottom: calc(9px * var(--fit-scale) + var(--fit-gap-boost) * 0.8);
+      margin-bottom: calc(11px * var(--fit-scale) + var(--fit-gap-boost) * 1.1);
+    }
+
+    .name-line {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: calc(8px * var(--fit-scale));
+      margin-bottom: calc(4px * var(--fit-scale) + var(--fit-gap-boost) * 0.3);
+    }
+
+    .name-cn {
+      font-size: calc(24px * var(--fit-scale));
+      font-weight: 700;
+      letter-spacing: 0.4px;
+    }
+
+    .name-en {
+      font-size: calc(12px * var(--fit-scale));
+      color: var(--subtext);
+      font-weight: 600;
+      letter-spacing: 0.8px;
+    }
+
+    .target {
+      font-size: calc(11px * var(--fit-scale));
+      color: #0f172a;
+      font-weight: 600;
+      margin-bottom: calc(4px * var(--fit-scale) + var(--fit-gap-boost) * 0.25);
+    }
+
+    .contact-list {
+      list-style: none;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0;
+      font-size: calc(10.2px * var(--fit-scale));
+      color: var(--subtext);
+    }
+
+    .contact-list li + li::before {
+      content: " | ";
+      color: #94a3b8;
+      margin: 0 calc(6px * var(--fit-scale));
+    }
+
+    .contact-list a {
+      border-bottom: none;
+      color: inherit;
+    }
+
+    .section {
+      --section-title-pad-x: calc(11px * var(--fit-scale) + var(--fit-gap-boost) * 0.2);
+      margin-top: calc(10px * var(--fit-scale) + var(--fit-gap-boost) * 1.2);
+    }
+
+    .section-title {
+      display: block;
+      font-size: calc(11.9px * var(--fit-scale));
+      font-weight: 620;
+      color: var(--section-pill-text);
+      letter-spacing: 0.12px;
+      background: var(--section-pill-bg);
+      border-radius: 0;
+      padding: calc(3px * var(--fit-scale) + var(--fit-gap-boost) * 0.1)
+        var(--section-title-pad-x);
+      margin-bottom: calc(8px * var(--fit-scale) + var(--fit-gap-boost) * 1);
+    }
+
+    .section-body {
+      padding-left: var(--section-title-pad-x);
+      padding-top: calc(3px * var(--fit-scale) + var(--fit-gap-boost) * 0.28);
+    }
+
+    .item {
+      margin-bottom: calc(7px * var(--fit-scale) + var(--fit-gap-boost) * 1);
+    }
+
+    .item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: calc(8px * var(--fit-scale));
+      flex-wrap: wrap;
+      font-size: calc(11.2px * var(--fit-scale));
+      font-weight: 600;
+      color: #171717;
+    }
+
+    .item-title {
+      font-weight: 630;
+    }
+
+    .item-time {
+      color: #374151;
+      font-size: calc(9.7px * var(--fit-scale));
+      font-weight: 560;
+      white-space: nowrap;
+    }
+
+    .role-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: calc(2px * var(--fit-scale))
+        calc(8.5px * var(--fit-scale) + var(--fit-gap-boost) * 0.12);
+      border-radius: 999px;
+      background: var(--role-chip-bg);
+      color: var(--role-chip-text);
+      font-size: calc(9.2px * var(--fit-scale));
+      font-weight: 600;
+      line-height: 1.15;
+    }
+
+    .item-sub {
+      margin-top: calc(2px * var(--fit-scale) + var(--fit-gap-boost) * 0.24);
+      color: #4b5563;
+      font-size: calc(10.05px * var(--fit-scale));
+    }
+
+    .skill-line {
+      margin-bottom: calc(4.4px * var(--fit-scale) + var(--fit-gap-boost) * 0.65);
+      font-size: calc(10.15px * var(--fit-scale));
+      color: #1f2937;
+    }
+
+    .skill-line b {
+      color: #111827;
+      font-weight: 630;
+    }
+
+    .bullet-list {
+      margin: calc(3.6px * var(--fit-scale) + var(--fit-gap-boost) * 0.42) 0 0 0;
+      list-style: none;
+      padding-left: 0;
+      color: #1f2937;
+      font-size: calc(10.05px * var(--fit-scale));
+    }
+
+    .bullet-list li {
+      margin: calc(2.5px * var(--fit-scale) + var(--fit-gap-boost) * 0.3) 0;
+      padding-left: calc(9px * var(--fit-scale));
+      border-left: 2px solid #b8c2cf;
+    }
+
+    .resume-footer {
+      margin-top: auto;
+      padding-top: calc(6px * var(--fit-scale) + var(--fit-gap-boost) * 0.65);
+      flex-shrink: 0;
+    }
+
+    .resume-footer-line {
+      height: 0;
+      border-top: var(--divider-weight) solid var(--line-strong);
+      width: 100%;
+    }
+
+    .resume-footer-meta {
+      margin-top: calc(3px * var(--fit-scale));
+      font-size: calc(8.3px * var(--fit-scale));
+      color: #7a8594;
+      text-align: right;
+      letter-spacing: 0.2px;
+    }
+
+    [contenteditable="true"] {
+      cursor: text;
+    }
+
+    [contenteditable="true"] *::selection {
+      background: rgba(30, 64, 175, 0.18);
+    }
+
+    .editable-node[contenteditable="true"] {
+      border-bottom: 1px dashed transparent;
+      transition: border-color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .editable-node[contenteditable="true"]:hover {
+      border-bottom-color: #cbd5e1;
+    }
+
+    .editable-node[contenteditable="true"]:focus {
+      outline: none;
+      border-bottom-color: #94a3b8;
+      background: #f8fafc;
+    }
+
+    @media screen and (max-width: 1200px) {
+      body {
+        padding: 10px;
+      }
+
+      .toolbar {
+        position: static;
+        width: 100%;
+        max-width: 720px;
+        margin: 0 auto 10px;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .toolbar button {
+        width: auto;
+        min-width: 132px;
+      }
+
+      .toolbar-note,
+      .status {
+        width: 100%;
+        text-align: center;
+      }
+
+      .viewport {
+        min-height: auto;
+      }
+
+      .sheet {
+        width: 100%;
+        height: auto;
+        min-height: auto;
+      }
+
+      .resume {
+        --fit-scale: 1;
+        --fit-gap-boost: 0px;
+        --fit-leading: 1.45;
+        padding: 16px;
+        font-size: 13px;
+        line-height: 1.5;
+        height: auto;
+        overflow: visible;
+      }
+
+      .section-title {
+        font-size: 15px;
+      }
+
+      .section-body {
+        padding-left: 0;
+      }
+
+      .bullet-list {
+        font-size: 12.5px;
+      }
+
+      .resume-footer {
+        margin-top: 10px;
+      }
+
+      .resume-footer-meta {
+        font-size: 11px;
+      }
+    }
+
+    body.is-printing .toolbar {
+      display: none !important;
+    }
+
+    body.is-printing .viewport {
+      display: block;
+      min-height: auto;
+    }
+
+    body.is-printing .sheet {
+      width: 210mm;
+      height: 297mm;
+      margin: 0;
+      border: none;
+      box-shadow: none;
+    }
+
+    body.is-printing .resume {
+      padding: 12mm 14mm 11mm !important;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    body.is-printing .section-title {
+      background: #b2bcc9 !important;
+      color: #ffffff !important;
+      font-size: calc(11.9px * var(--fit-scale)) !important;
+      font-weight: 620 !important;
+      letter-spacing: 0.12px !important;
+    }
+
+    body.is-printing .section-body {
+      padding-left: var(--section-title-pad-x) !important;
+      padding-top: calc(3px * var(--fit-scale) + var(--fit-gap-boost) * 0.28) !important;
+    }
+
+    body.is-printing .role-tag {
+      background: #e3e8ee !important;
+      color: #2f3742 !important;
+    }
+
+    @media print {
+      html,
+      body {
+        width: 210mm;
+        height: 297mm;
+        margin: 0;
+        padding: 0;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      body {
+        background: #fff;
+      }
+
+      .toolbar {
+        display: none !important;
+      }
+
+      .viewport {
+        display: block;
+        min-height: auto;
+      }
+
+      .sheet {
+        width: 210mm;
+        height: 297mm;
+        margin: 0;
+        border: none;
+        box-shadow: none;
+      }
+
+      .resume {
+        padding: 12mm 14mm 11mm !important;
+        height: 100%;
+        overflow: hidden;
+      }
+
+      .section-title {
+        background: #b2bcc9 !important;
+        color: #ffffff !important;
+        font-size: calc(11.9px * var(--fit-scale)) !important;
+        font-weight: 620 !important;
+        letter-spacing: 0.12px !important;
+      }
+
+      .section-body {
+        padding-left: var(--section-title-pad-x) !important;
+        padding-top: calc(3px * var(--fit-scale) + var(--fit-gap-boost) * 0.28) !important;
+      }
+
+      .role-tag {
+        background: #e3e8ee !important;
+        color: #2f3742 !important;
+      }
+
+      .header {
+        border-bottom: var(--divider-weight) solid var(--line-strong) !important;
+      }
+
+      .resume-footer-line {
+        height: 0 !important;
+        background: transparent !important;
+        border-top: var(--divider-weight) solid var(--line-strong) !important;
+      }
+
+      .sheet.editing {
+        outline: none;
+      }
+
+      @page {
+        size: A4;
+        margin: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <aside class="toolbar">
+    <button id="editBtn" class="primary" type="button">开启编辑模式</button>
+    <button id="saveBtn" type="button">保存修改</button>
+    <button id="undoBtn" type="button">回退上个版本</button>
+    <button id="recordExportBtn" type="button">导出记录JSON</button>
+    <button id="recordImportBtn" type="button">导入记录JSON</button>
+    <button id="resetBtn" type="button">恢复初始内容</button>
+    <button id="printBtn" type="button">导出/打印 PDF</button>
+    <input id="recordImportInput" type="file" accept="application/json,.json" style="display:none" />
+    <p class="toolbar-note">点击“开启编辑模式”后可直接修改。为确保我能读取你的最新版本，请保存后导出记录JSON（建议放在 D:\Portfolio）。</p>
+    <p class="status" id="statusText"></p>
+  </aside>
+
+  <div class="viewport">
+    <article class="sheet" id="resumeSheet">
+      <section class="resume" id="resumeContent" contenteditable="false" spellcheck="false">
+        <header class="header">
+          <div class="name-line">
+            <h1 class="name-cn">赵捷</h1>
+            <span class="name-en">ZHAO JIE</span>
+          </div>
+          <p class="target">求职意向：AI产品经理 / AIGC产品经理（实习）</p>
+          <ul class="contact-list">
+            <li>手机&amp;微信：18717889157</li>
+            <li>邮箱：1258393863@qq.com</li>
+            <li><a href="#" title="可替换为在线作品集地址">作品集链接（待补充）</a></li>
+          </ul>
+        </header>
+
+        <div class="resume-main">
+        <section class="section">
+          <h2 class="section-title">教育背景</h2>
+          <div class="section-body">
+            <article class="item">
+              <div class="item-head">
+                <span class="item-title">上海交通大学 | 国际工业设计工程（IIDE）| 硕士在读</span>
+                <span class="item-time">2024.09 - 至今</span>
+              </div>
+              <p class="item-sub">研究方向：AIGC视频工作流与互动影游叙事；参与 Vision Pro 空间计算应用开发，毕业论文聚焦 AIGC 互动影游叙事机制。</p>
+            </article>
+            <article class="item">
+              <div class="item-head">
+                <span class="item-title">南京林业大学 | 家居与工业设计学院 / 工业设计 | 学士</span>
+                <span class="item-time">2019.09 - 2023.06</span>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2 class="section-title">专业技能</h2>
+          <div class="section-body">
+            <p class="skill-line"><b>AI编程与工程落地（含工作流提效）：</b>擅长 Vibe Coding 开发模式，能够通过大模型协同完成主流 API 接入、COS 云存储配置与自动化网页部署；具备 MVP 快速开发与测试验证能力。能识别产研与设计流程中的重复环节，并快速开发定制效率脚本（如 AI 剧本格式转换、微信上传限制下的 GIF 绿幕批量抠图与压缩），显著降低重复性人力成本。</p>
+            <p class="skill-line"><b>产品架构与交互设计：</b>具备扎实的0-1产品规划能力，可独立梳理业务流程并输出结构化PRD；熟练使用 Figma 绘制高保真原型，熟悉空间计算（Apple Vision Pro）与跨终端 UX 设计准则。</p>
+            <p class="skill-line"><b>AIGC生产流与综合素养：</b>深入理解大模型能力边界，持续跟踪并测试新模型，快速评估业务落地可能；熟悉 NanoBanana、即梦、Midjourney、ComfyUI、Suno、ElevenLabs 与 Prompt 调优，具备数据分析意识，熟悉 Unity 与 Xcode 开发环境，可与研发团队高效完成沟通与资产交接。</p>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2 class="section-title">核心项目经历</h2>
+          <div class="section-body">
+            <article class="item">
+              <div class="item-head">
+                <span class="item-title">上海市级心理医疗公益宣发与危机演练项目（合作：即梦AI）</span>
+                <span class="item-time role-tag">产品运营 / AIGC视频统筹</span>
+              </div>
+              <p class="item-sub">项目时间：2024.03 - 2024.11</p>
+              <ul class="bullet-list">
+                <li>对接上海市精神卫生中心医护团队，将“事件-症状-干预”专业框架转化为可执行的短片脚本与分镜约束，建立需求评审与临床校核流程。</li>
+                <li>搭建并落地从文生图、视频生成到语音克隆的制作流程，针对连贯性问题通过镜头拆分、运动密度控制与帧间修正提升成片稳定性。</li>
+                <li>负责素材适配与投放协同。《12356心理热线》核心物料上线上海12个重点地铁站台，覆盖66家医疗机构联合演练场景，并在多线上渠道完成累计20万+触达。</li>
+              </ul>
+            </article>
+
+            <article class="item">
+              <div class="item-head">
+                <span class="item-title">《宛平小镇》心理康复功能性游戏（合作机构：上海市精神卫生中心）</span>
+                <span class="item-time role-tag">AI工具与产品落地负责人</span>
+              </div>
+              <p class="item-sub">项目时间：2024.07 - 2025.01</p>
+              <ul class="bullet-list">
+                <li>制定AIGC美术资产生产规范，针对角色一致性问题通过固定Seed、局部重绘与版本管理保证风格连续。</li>
+                <li>引入 Vibe Coding 辅助剧本工具开发，将复杂分支逻辑结构化，支持策划团队完成 20+ 份可接入 Naninovel 的剧本脚本迭代。</li>
+                <li>统筹20+核心角色与400+状态立绘交付，并持续跟进 Unity 客户端联调，推动项目进入院方临床合作测试。</li>
+              </ul>
+            </article>
+
+            <article class="item">
+              <div class="item-head">
+                <span class="item-title">上海政法学院官方数字IP孵化与运营项目</span>
+                <span class="item-time role-tag">项目PM / 核心设计</span>
+              </div>
+              <p class="item-sub">项目时间：2025.12 - 至今</p>
+              <ul class="bullet-list">
+                <li>负责校园官方数字IP（上上、政政）从概念到提案落地的全流程推进，组织多轮视觉方案评审，在4组竞标方案中中标。</li>
+                <li>建立IP视觉规范与衍生开发标准，完成三视图、表情包及运营场景延展图库，确保后续内容生产可复用。</li>
+                <li>制定并执行发布节奏，统筹预热与正式发布视频物料，协调校方渠道完成上线，完成该数字内容产品线的从0到1验证。</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+        </div>
+
+        <footer class="resume-footer">
+          <div class="resume-footer-line"></div>
+          <p class="resume-footer-meta">@2026</p>
+        </footer>
+      </section>
+    </article>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "resume_a4_edit_map_v1";
+      const LEGACY_KEYS = ["zhaojie_resume_editable_v2", "zhaojie_resume_editable_v1"];
+
+      const content = document.getElementById("resumeContent");
+      const sheet = document.getElementById("resumeSheet");
+      const editBtn = document.getElementById("editBtn");
+      const saveBtn = document.getElementById("saveBtn");
+      const undoBtn = document.getElementById("undoBtn");
+      const recordExportBtn = document.getElementById("recordExportBtn");
+      const recordImportBtn = document.getElementById("recordImportBtn");
+      const recordImportInput = document.getElementById("recordImportInput");
+      const resetBtn = document.getElementById("resetBtn");
+      const printBtn = document.getElementById("printBtn");
+      const statusText = document.getElementById("statusText");
+
+      let isEditing = false;
+      let fitRafId = 0;
+      let recordFileHandle = null;
+      const HISTORY_KEY = "resume_a4_edit_history_v1";
+      const HISTORY_LIMIT = 80;
+
+      const EDIT_BINDINGS = [
+        { id: "name_cn", selector: ".name-cn", index: 0 },
+        { id: "name_en", selector: ".name-en", index: 0 },
+        { id: "target", selector: ".target", index: 0 },
+        { id: "contact_phone", selector: ".contact-list li", index: 0 },
+        { id: "contact_email", selector: ".contact-list li", index: 1 },
+        { id: "contact_portfolio", selector: ".contact-list li a", index: 0, isLink: true },
+
+        { id: "title_edu", selector: ".section-title", index: 0 },
+        { id: "edu_1_title", selector: ".section .item-title", index: 0 },
+        { id: "edu_1_time", selector: ".section .item-time", index: 0 },
+        { id: "edu_1_desc", selector: ".section .item-sub", index: 0 },
+        { id: "edu_2_title", selector: ".section .item-title", index: 1 },
+        { id: "edu_2_time", selector: ".section .item-time", index: 1 },
+
+        { id: "title_skill", selector: ".section-title", index: 1 },
+        { id: "skill_1", selector: ".skill-line", index: 0 },
+        { id: "skill_2", selector: ".skill-line", index: 1 },
+        { id: "skill_3", selector: ".skill-line", index: 2 },
+
+        { id: "title_project", selector: ".section-title", index: 2 },
+        { id: "p1_title", selector: ".section .item-title", index: 2 },
+        { id: "p1_role", selector: ".section .item-time", index: 2 },
+        { id: "p1_time", selector: ".section .item-sub", index: 1 },
+        { id: "p1_b1", selector: ".bullet-list li", index: 0 },
+        { id: "p1_b2", selector: ".bullet-list li", index: 1 },
+        { id: "p1_b3", selector: ".bullet-list li", index: 2 },
+
+        { id: "p2_title", selector: ".section .item-title", index: 3 },
+        { id: "p2_role", selector: ".section .item-time", index: 3 },
+        { id: "p2_time", selector: ".section .item-sub", index: 2 },
+        { id: "p2_b1", selector: ".bullet-list li", index: 3 },
+        { id: "p2_b2", selector: ".bullet-list li", index: 4 },
+        { id: "p2_b3", selector: ".bullet-list li", index: 5 },
+
+        { id: "p3_title", selector: ".section .item-title", index: 4 },
+        { id: "p3_role", selector: ".section .item-time", index: 4 },
+        { id: "p3_time", selector: ".section .item-sub", index: 3 },
+        { id: "p3_b1", selector: ".bullet-list li", index: 6 },
+        { id: "p3_b2", selector: ".bullet-list li", index: 7 },
+        { id: "p3_b3", selector: ".bullet-list li", index: 8 }
+      ];
+
+      function getNode(binding, root) {
+        const context = root || content;
+        const nodes = context.querySelectorAll(binding.selector);
+        return nodes[binding.index || 0] || null;
+      }
+
+      function getEditableEntries(root) {
+        return EDIT_BINDINGS.map(function (binding) {
+          return { binding: binding, node: getNode(binding, root) };
+        }).filter(function (entry) {
+          return !!entry.node;
+        });
+      }
+
+      function showStatus(message) {
+        statusText.textContent = message;
+        window.setTimeout(function () {
+          if (statusText.textContent === message) {
+            statusText.textContent = "";
+          }
+        }, 1800);
+      }
+
+      function parsePayload(raw) {
+        try {
+          return JSON.parse(raw);
+        } catch (error) {
+          return null;
+        }
+      }
+
+      function normalizePayloadShape(payload) {
+        if (isValidPayload(payload)) {
+          return payload;
+        }
+        return null;
+      }
+
+      function readHistory() {
+        const raw = localStorage.getItem(HISTORY_KEY);
+        if (!raw) {
+          return [];
+        }
+        const parsed = parsePayload(raw);
+        if (!Array.isArray(parsed)) {
+          return [];
+        }
+        return parsed.filter(function (item) {
+          return item && isValidPayload(item.payload);
+        });
+      }
+
+      function writeHistory(historyList) {
+        localStorage.setItem(HISTORY_KEY, JSON.stringify(historyList));
+      }
+
+      function payloadSignature(payload) {
+        return JSON.stringify(payload.fields || {});
+      }
+
+      function appendHistory(payload, reason) {
+        const normalized = normalizePayloadShape(payload);
+        if (!normalized) {
+          return;
+        }
+
+        const history = readHistory();
+        const latest = history.length ? history[history.length - 1] : null;
+        const nextSign = payloadSignature(normalized);
+
+        if (latest && latest.signature === nextSign) {
+          return;
+        }
+
+        const entry = {
+          id: Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 8),
+          createdAt: new Date().toISOString(),
+          reason: reason || "save",
+          signature: nextSign,
+          payload: normalized
+        };
+
+        history.push(entry);
+        while (history.length > HISTORY_LIMIT) {
+          history.shift();
+        }
+        writeHistory(history);
+      }
+
+      function restorePreviousVersion() {
+        const history = readHistory();
+        if (history.length < 2) {
+          showStatus("没有可回退的版本");
+          return;
+        }
+
+        history.pop();
+        const previous = history[history.length - 1];
+        if (!previous || !isValidPayload(previous.payload)) {
+          showStatus("回退失败：历史记录异常");
+          return;
+        }
+
+        writeHistory(history);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(previous.payload));
+        applyMap(previous.payload.fields);
+        scheduleFit();
+        showStatus("已回退到上一个版本");
+      }
+
+      function isValidPayload(payload) {
+        return !!(
+          payload &&
+          typeof payload === "object" &&
+          payload.fields &&
+          typeof payload.fields === "object"
+        );
+      }
+
+      function extractMapFromLegacyHtml(rawHtml) {
+        const temp = document.createElement("div");
+        temp.innerHTML = rawHtml;
+        const map = {};
+
+        getEditableEntries(temp).forEach(function (entry) {
+          map[entry.binding.id] = {
+            html: entry.node.innerHTML
+          };
+          if (entry.binding.isLink) {
+            map[entry.binding.id].href = entry.node.getAttribute("href") || "#";
+          }
+        });
+        return map;
+      }
+
+      function readSavedMap() {
+        const currentRaw = localStorage.getItem(STORAGE_KEY);
+        if (currentRaw) {
+          const parsed = parsePayload(currentRaw);
+          if (isValidPayload(parsed)) {
+            return parsed.fields;
+          }
+        }
+
+        for (let i = 0; i < LEGACY_KEYS.length; i += 1) {
+          const raw = localStorage.getItem(LEGACY_KEYS[i]);
+          if (!raw) {
+            continue;
+          }
+
+          const parsed = parsePayload(raw);
+          if (isValidPayload(parsed)) {
+            localStorage.setItem(
+              STORAGE_KEY,
+              JSON.stringify({ version: 1, fields: parsed.fields, migratedFrom: LEGACY_KEYS[i] })
+            );
+            return parsed.fields;
+          }
+
+          const htmlMap = extractMapFromLegacyHtml(raw);
+          if (Object.keys(htmlMap).length > 0) {
+            localStorage.setItem(
+              STORAGE_KEY,
+              JSON.stringify({ version: 1, fields: htmlMap, migratedFrom: LEGACY_KEYS[i] })
+            );
+            return htmlMap;
+          }
+        }
+
+        return null;
+      }
+
+      function applyMap(fields) {
+        if (!fields) {
+          return;
+        }
+
+        getEditableEntries().forEach(function (entry) {
+          const payload = fields[entry.binding.id];
+          if (!payload) {
+            return;
+          }
+          if (typeof payload.html === "string") {
+            entry.node.innerHTML = payload.html;
+          }
+          if (entry.binding.isLink && typeof payload.href === "string") {
+            entry.node.setAttribute("href", payload.href);
+          }
+        });
+      }
+
+      function exportMap() {
+        const fields = {};
+        getEditableEntries().forEach(function (entry) {
+          fields[entry.binding.id] = { html: entry.node.innerHTML };
+          if (entry.binding.isLink) {
+            fields[entry.binding.id].href = entry.node.getAttribute("href") || "#";
+          }
+        });
+        return fields;
+      }
+
+      function buildPayload() {
+        return {
+          version: 1,
+          updatedAt: new Date().toISOString(),
+          fields: exportMap()
+        };
+      }
+
+      function saveContent(options) {
+        const config = options || {};
+        const payload = buildPayload();
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+        appendHistory(payload, config.reason || "save");
+        if (!config.silent) {
+          showStatus("已保存本地修改");
+        }
+        return payload;
+      }
+
+      async function exportRecordJson() {
+        const payload = saveContent({ silent: true });
+        const filename = "resume_content_record.json";
+        const packagePayload = {
+          schema: "resume-record-package-v2",
+          exportedAt: new Date().toISOString(),
+          current: payload,
+          history: readHistory()
+        };
+        const json = JSON.stringify(packagePayload, null, 2);
+
+        if (window.showSaveFilePicker) {
+          try {
+            if (!recordFileHandle) {
+              recordFileHandle = await window.showSaveFilePicker({
+                suggestedName: filename,
+                types: [
+                  {
+                    description: "JSON Files",
+                    accept: { "application/json": [".json"] }
+                  }
+                ]
+              });
+            }
+            const writable = await recordFileHandle.createWritable();
+            await writable.write(json);
+            await writable.close();
+            showStatus("已保存记录JSON到文件");
+            return;
+          } catch (error) {
+            if (error && error.name === "AbortError") {
+              showStatus("已取消导出");
+              return;
+            }
+          }
+        }
+
+        const blob = new Blob([json], { type: "application/json;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = filename;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+        showStatus("已导出记录JSON");
+      }
+
+      function importRecordJsonFile(file) {
+        if (!file) {
+          return;
+        }
+        file
+          .text()
+          .then(function (raw) {
+            const parsed = parsePayload(raw);
+            let nextPayload = null;
+
+            if (isValidPayload(parsed)) {
+              nextPayload = parsed;
+            } else if (parsed && isValidPayload(parsed.current)) {
+              nextPayload = parsed.current;
+              if (Array.isArray(parsed.history)) {
+                const importedHistory = parsed.history.filter(function (item) {
+                  return item && isValidPayload(item.payload);
+                });
+                if (importedHistory.length) {
+                  writeHistory(importedHistory.slice(-HISTORY_LIMIT));
+                }
+              }
+            } else {
+              showStatus("导入失败：JSON结构不正确");
+              return;
+            }
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(nextPayload));
+            appendHistory(nextPayload, "import");
+            applyMap(nextPayload.fields);
+            scheduleFit();
+            showStatus("已导入记录JSON");
+          })
+          .catch(function () {
+            showStatus("导入失败：文件读取异常");
+          });
+      }
+
+      function setEditingMode(nextMode) {
+        isEditing = nextMode;
+        sheet.classList.toggle("editing", isEditing);
+        editBtn.textContent = isEditing ? "退出编辑模式" : "开启编辑模式";
+
+        getEditableEntries().forEach(function (entry) {
+          entry.node.classList.add("editable-node");
+          entry.node.setAttribute("data-edit-id", entry.binding.id);
+          entry.node.setAttribute("contenteditable", isEditing ? "true" : "false");
+        });
+
+        showStatus(isEditing ? "已进入编辑模式" : "已退出编辑模式");
+        scheduleFit();
+      }
+
+      function applyFit(scale, gapBoost, leading) {
+        content.style.setProperty("--fit-scale", String(scale));
+        content.style.setProperty("--fit-gap-boost", gapBoost.toFixed(3) + "px");
+        content.style.setProperty("--fit-leading", String(leading));
+      }
+
+      function fitsPage(options) {
+        const cfg = options || {};
+        const heightTolerance = typeof cfg.heightTolerance === "number" ? cfg.heightTolerance : 0.8;
+        const widthTolerance = typeof cfg.widthTolerance === "number" ? cfg.widthTolerance : 1.4;
+        const checkWidth = cfg.checkWidth !== false;
+        const fitsHeight = content.scrollHeight <= content.clientHeight + heightTolerance;
+        if (!checkWidth) {
+          return fitsHeight;
+        }
+        const fitsWidth = content.scrollWidth <= content.clientWidth + widthTolerance;
+        return fitsHeight && fitsWidth;
+      }
+
+      function calcLeading(scale) {
+        if (scale < 0.9) {
+          return 1.5;
+        }
+        if (scale < 1.08) {
+          return 1.46;
+        }
+        if (scale < 1.24) {
+          return 1.43;
+        }
+        return 1.4;
+      }
+
+      function solveScale() {
+        let low = 0.55;
+        let high = 1.0;
+        let leading = calcLeading(high);
+        applyFit(high, 0, leading);
+
+        // Expand high bound until it overflows (or reaches hard cap),
+        // so the binary search always converges to the visually fullest fit.
+        while (fitsPage({ checkWidth: true }) && high < 2.2) {
+          low = high;
+          high = Math.min(2.2, high * 1.16);
+          leading = calcLeading(high);
+          applyFit(high, 0, leading);
+        }
+
+        for (let i = 0; i < 24; i += 1) {
+          const mid = (low + high) / 2;
+          leading = calcLeading(mid);
+          applyFit(mid, 0, leading);
+
+          if (fitsPage({ checkWidth: true })) {
+            low = mid;
+          } else {
+            high = mid;
+          }
+        }
+
+        return low;
+      }
+
+      function solveGapBoost(scale) {
+        const leading = calcLeading(scale);
+        applyFit(scale, 0, leading);
+        if (!fitsPage({ checkWidth: false })) {
+          return 0;
+        }
+
+        let low = 0;
+        let high = 1.5;
+        applyFit(scale, high, leading);
+
+        while (fitsPage({ checkWidth: false }) && high < 120) {
+          low = high;
+          high = Math.min(120, high * 1.7);
+          applyFit(scale, high, leading);
+        }
+
+        for (let i = 0; i < 24; i += 1) {
+          const mid = (low + high) / 2;
+          applyFit(scale, mid, leading);
+
+          if (fitsPage({ checkWidth: false })) {
+            low = mid;
+          } else {
+            high = mid;
+          }
+        }
+
+        return low;
+      }
+
+      function fitContentToA4(forceDesktop) {
+        const isMobileLayout = !forceDesktop && window.matchMedia("(max-width: 1200px)").matches;
+        if (isMobileLayout) {
+          content.style.removeProperty("--fit-scale");
+          content.style.removeProperty("--fit-gap-boost");
+          content.style.removeProperty("--fit-leading");
+          return;
+        }
+
+        const scale = solveScale();
+        const gapBoost = solveGapBoost(scale);
+        const leading = calcLeading(scale);
+        applyFit(scale, gapBoost, leading);
+
+        // Safety pass: if the browser rounds sub-pixels differently and overflows,
+        // slightly tighten the gap boost first, then scale.
+        if (!fitsPage({ checkWidth: true })) {
+          applyFit(scale, Math.max(0, gapBoost - 0.4), leading);
+        }
+        if (!fitsPage({ checkWidth: true })) {
+          applyFit(Math.max(0.55, scale - 0.01), 0, calcLeading(Math.max(0.55, scale - 0.01)));
+        }
+      }
+
+      function scheduleFit() {
+        if (fitRafId) {
+          window.cancelAnimationFrame(fitRafId);
+        }
+        fitRafId = window.requestAnimationFrame(function () {
+          fitContentToA4(false);
+        });
+      }
+
+      function attachInputListeners() {
+        getEditableEntries().forEach(function (entry) {
+          entry.node.addEventListener("input", scheduleFit);
+          entry.node.addEventListener("blur", function () {
+            if (isEditing) {
+              saveContent();
+            }
+          });
+        });
+      }
+
+      function resetToTemplate() {
+        const confirmReset = window.confirm("确定恢复到当前模板默认内容吗？已保存修改将被清除。");
+        if (!confirmReset) {
+          return;
+        }
+        localStorage.removeItem(STORAGE_KEY);
+        localStorage.removeItem(HISTORY_KEY);
+        LEGACY_KEYS.forEach(function (key) {
+          localStorage.removeItem(key);
+        });
+        window.location.reload();
+      }
+
+      applyMap(readSavedMap());
+      attachInputListeners();
+      setEditingMode(false);
+      saveContent({ silent: true, reason: "init" });
+      scheduleFit();
+
+      window.addEventListener("resize", scheduleFit);
+      window.addEventListener("load", scheduleFit);
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(scheduleFit);
+      }
+
+      editBtn.addEventListener("click", function () {
+        setEditingMode(!isEditing);
+      });
+
+      saveBtn.addEventListener("click", function () {
+        saveContent();
+      });
+
+      undoBtn.addEventListener("click", function () {
+        restorePreviousVersion();
+      });
+
+      recordExportBtn.addEventListener("click", function () {
+        exportRecordJson();
+      });
+
+      recordImportBtn.addEventListener("click", function () {
+        if (window.showOpenFilePicker) {
+          window
+            .showOpenFilePicker({
+              multiple: false,
+              types: [
+                {
+                  description: "JSON Files",
+                  accept: { "application/json": [".json"] }
+                }
+              ]
+            })
+            .then(function (handles) {
+              if (!handles || !handles.length) {
+                return;
+              }
+              return handles[0].getFile();
+            })
+            .then(function (file) {
+              if (file) {
+                importRecordJsonFile(file);
+              }
+            })
+            .catch(function (error) {
+              if (error && error.name !== "AbortError") {
+                showStatus("导入失败：无法打开文件");
+              }
+            });
+          return;
+        }
+        recordImportInput.click();
+      });
+
+      recordImportInput.addEventListener("change", function (event) {
+        const file = event.target.files && event.target.files[0];
+        importRecordJsonFile(file);
+        recordImportInput.value = "";
+      });
+
+      resetBtn.addEventListener("click", function () {
+        resetToTemplate();
+      });
+
+      window.addEventListener("beforeprint", function () {
+        document.body.classList.add("is-printing");
+        fitContentToA4(true);
+      });
+
+      window.addEventListener("afterprint", function () {
+        document.body.classList.remove("is-printing");
+        scheduleFit();
+      });
+
+      printBtn.addEventListener("click", function () {
+        document.body.classList.add("is-printing");
+        fitContentToA4(true);
+        window.setTimeout(function () {
+          window.print();
+        }, 40);
+      });
+
+      document.addEventListener("keydown", function (event) {
+        const isSaveKey = (event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "s";
+        if (!isSaveKey) {
+          return;
+        }
+        event.preventDefault();
+        saveContent();
+      });
+    })();
+  </script>
+</body>
+</html>
